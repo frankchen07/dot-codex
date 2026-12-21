@@ -1,0 +1,27 @@
+# Everything in a live Codex home is private unless individually reviewed.
+*
+!/.gitignore
+!/README.md
+!/restore.py
+!/test_restore.py
+!/portable/
+!/portable/config.toml
+!/portable/AGENTS.md.in
+!/portable/hooks.json
+!/portable/hooks/
+!/portable/hooks/guard.py
+!/portable/hooks/read_once.py
+!/portable/rules/
+!/portable/rules/safety.rules
+!/portable/agents/
+!/portable/agents/automate-youtube-content.toml
+!/portable/agents/codereview-agentsmd.toml
+!/portable/agents/codereview-antipatterns.toml
+!/portable/agents/codereview-overengineering.toml
+!/portable/agents/debug-root-cause.toml
+!/portable/agents/design-evals.toml
+!/portable/agents/summarize-content-persona.toml
+!/portable/agents/summarize-content-skill.toml
+!/portable/agents/test-ui.toml
+!/portable/agents/verify-e2e-complete.toml
+!/portable/agents/verify-spec-match.toml

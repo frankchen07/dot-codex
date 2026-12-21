@@ -1,0 +1,114 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+default_permissions = "development"
+
+[features]
+network_proxy = true
+js_repl = false
+
+[permissions]
+
+[permissions.development]
+extends = ":workspace"
+
+[permissions.development.filesystem]
+"~/.ssh" = "deny"
+"~/.aws" = "deny"
+"~/.npmrc" = "deny"
+"~/.netrc" = "deny"
+"~/.claude.json" = "deny"
+"~/.claude/.credentials.json" = "deny"
+"~/.claude/settings.json" = "read"
+"~/.claude/settings.local.json" = "read"
+"~/.codex/auth.json" = "deny"
+"~/.codex" = "read"
+"~/.agents" = "read"
+
+[permissions.development.filesystem.":workspace_roots"]
+".env" = "deny"
+".env.*" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+
+[permissions.development.network]
+enabled = true
+allow_local_binding = true
+
+[permissions.development.network.domains]
+"github.com" = "allow"
+"*.github.com" = "allow"
+"*.githubusercontent.com" = "allow"
+"ghcr.io" = "allow"
+"registry.npmjs.org" = "allow"
+"*.npmjs.org" = "allow"
+"registry.yarnpkg.com" = "allow"
+"bun.sh" = "allow"
+"pypi.org" = "allow"
+"files.pythonhosted.org" = "allow"
+"*.vercel.com" = "allow"
+"*.vercel.app" = "allow"
+"formulae.brew.sh" = "allow"
+"developers.openai.com" = "allow"
+localhost = "allow"
+"127.0.0.1" = "allow"
+
+[desktop]
+conversationDetailMode = "STEPS_PROSE"
+sansFontSize = 14
+codeFontSize = 13
+ambient-suggestions-enabled = false
+followUpQueueMode = "steer"
+git-branch-prefix = "codex-"
+dock-icon-preference = "codex-system"
+migratedFollowUpQueueToSteer = false
+
+[plugins]
+
+[plugins."google-calendar@openai-curated"]
+enabled = true
+
+[plugins."gmail@openai-curated"]
+enabled = true
+
+[plugins."google-drive@openai-curated"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
+enabled = true
+
+[tui]
+agents_overview_grouping = "status"
