@@ -29,7 +29,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 - In plan mode, the seams go in the plan (frank approves them with it).
 - Outside plan mode, state them and proceed.
 - **Stop and ask frank only** when the interface itself is in question (where the seam belongs, what it should expose) or several seams are plausible and the choice changes what gets caught.
-- **Running unattended** (looper-build-review, a subagent): don't stop. Pick the most plausible seam, note the choice and the alternative in your report, and continue.
+- **Running unattended** (e.g. `codex exec`): don't stop. Pick the most plausible seam, note the choice and the alternative in your report, and continue.
 
 ## Anti-patterns
 
@@ -41,7 +41,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 
 1. **Red before green.** Write one failing test, run it, and confirm it fails **for the right reason** (the assertion, not an import error, typo, or missing fixture). Then write only enough code to pass it. Don't anticipate future tests or add speculative features.
 2. **One slice at a time.** One seam, one test, one minimal implementation per cycle. Run the full suite at the end of each slice.
-3. **Refactoring is not part of the loop.** Once everything is green, refactoring comes from review: apply codereview-overengineering findings or run `/simplify`. Never refactor mid-loop.
+3. **Refactoring is not part of the loop.** Once everything is green, review for unnecessary complexity yourself or use codereview-overengineering when delegation is authorized.
 
 ## Red flags
 
