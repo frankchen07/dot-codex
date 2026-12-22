@@ -2,6 +2,26 @@
 
 Restore a reviewed Codex profile on macOS or Linux. The snapshot includes the model and reasoning effort, approval policy, filesystem and network permissions, desktop and terminal preferences, plugin toggles, working instructions, 9 agents, 5 skills, a Python hook and command rules.
 
+## Update another laptop
+
+Push the changes from the original computer first. On the other laptop, close Codex and open a terminal. Use Python 3.11 or newer and a clean checkout with full Git history.
+
+**1. Pull and preview.** If the repo lives in `~/.codex`, run the following. If you cloned it elsewhere, replace `~/.codex` with that checkout's path.
+
+```sh
+cd ~/.codex && git pull --ff-only && python3 update.py
+```
+
+The pull updates the repo. The preview shows what would change in the live profile. If the pull fails or the preview reports conflicts, stop and resolve them first. If it reports zero changes, skip the apply step.
+
+**2. Apply and verify.** Review the proposed changes, especially hooks and retirements. If they look right, run these commands in the same terminal.
+
+```sh
+python3 update.py --apply && python3 update.py && codex features list
+```
+
+The second preview should report zero changes. Reopen Codex and review any hook trust prompts. Use `restore.py` only for a first install.
+
 ## First install
 
 Clone into a separate folder. Use Python 3.11 or newer and a Codex version that supports permission profiles. Close Codex before installing.
@@ -20,16 +40,9 @@ Review the hooks, agents and rules before trusting them. The shell guard blocks 
 
 Sign in locally. Select an available model if the configured model is unavailable. Review hook trust prompts and project permissions on each machine. Install any needed plugins and other skills separately and reconnect services locally. Plugin toggles alone do not install or authenticate anything.
 
-## Updates
+## Update behavior and conflicts
 
-Close Codex. From a clean checkout with full Git history, run:
-
-```sh
-git pull --ff-only
-python3 update.py
-```
-
-Review the preview, especially hooks and retirements. To approve, run `python3 update.py --apply`. It recalculates the plan, so preview again if anything changed. Check `codex features list` and review any hook trust prompts when reopening Codex.
+`--apply` recalculates the plan. Preview again if anything changed since your last review.
 
 The updater targets `~/.codex` even from a separate clone. It installs missing managed files (including ones you deliberately removed), updates files matching a shipped first-parent version and retires only explicitly listed obsolete files with known contents. Existing `config.toml` stays local. Review template changes separately. The updater preserves a personalized assistant name in the standard consent sentence.
 
