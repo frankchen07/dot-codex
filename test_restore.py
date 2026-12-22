@@ -34,7 +34,7 @@ class RestoreTest(unittest.TestCase):
         self.assertFalse({"projects", "mcp_servers", "apps", "hooks"} & config.keys())
         self.assertTrue((self.target / "AGENTS.md").is_file())
         self.assertTrue((self.target / "rules/safety.rules").is_file())
-        self.assertEqual(len(list((self.target / "agents").glob("*.toml"))), 11)
+        self.assertEqual(len(list((self.target / "agents").glob("*.toml"))), 9)
         hooks = json.loads((self.target / "hooks.json").read_text())["hooks"]
         for group in hooks.values():
             for entry in group:
@@ -43,17 +43,22 @@ class RestoreTest(unittest.TestCase):
                     self.assertTrue((self.home / script).is_file())
         self.assertFalse((self.target / "auth.json").exists())
 
-    def test_read_advisory_keeps_state_private(self):
+    def test_skills_installed(self):
         self.restore().check_returncode()
-        event = dict(session_id="test", hook_event_name="PreToolUse",
-                     cwd=str(self.target), tool_input={"command": "cat AGENTS.md"})
-        subprocess.run(
-            [sys.executable, "-I", self.target / "hooks/read_once.py"],
-            input=json.dumps(event), text=True, check=True, umask=0o022,
-            env={"HOME": str(self.home)},
-        )
-        state, = (self.target / "read-once").glob("*.json")
-        self.assertEqual(state.stat().st_mode & 0o077, 0)
+        skills = sorted(p.parent.name for p in (self.target / "skills").glob("*/SKILL.md"))
+        self.assertEqual(skills, ["coding-diagnose-bugs", "coding-native-code",
+                                  "coding-scope-discipline", "coding-tdd", "output-prove-it"])
+        for skill in (self.target / "skills").glob("*/SKILL.md"):
+            self.assertTrue(skill.read_text().startswith("---\nname: "), skill)
+        self.assertTrue((self.target / "skills/coding-tdd/tests.md").is_file())
+
+    def test_linked_skill_folder_cannot_redirect_install(self):
+        outside = self.home / "elsewhere"
+        outside.mkdir()
+        (self.target / "skills").mkdir(parents=True)
+        (self.target / "skills/coding-tdd").symlink_to(outside, target_is_directory=True)
+        self.assertNotEqual(self.restore().returncode, 0)
+        self.assertFalse(list(outside.iterdir()))
 
     def test_conflict_stops_before_any_writes(self):
         self.target.mkdir()

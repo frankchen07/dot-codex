@@ -4,10 +4,16 @@ import os
 from pathlib import Path
 
 AGENTS = (
-    "automate-youtube-content", "codereview-agentsmd", "codereview-antipatterns",
-    "codereview-overengineering", "debug-root-cause", "design-evals",
-    "summarize-content-persona", "summarize-content-skill", "test-ui",
-    "verify-e2e-complete", "verify-spec-match",
+    "codereview-antipatterns", "codereview-overengineering", "debug-root-cause",
+    "design-evals", "summarize-content-persona", "summarize-content-skill",
+    "test-ui", "verify-e2e-complete", "verify-spec-match",
+)
+SKILLS = (
+    "coding-diagnose-bugs/SKILL.md", "coding-diagnose-bugs/LICENSE",
+    "coding-diagnose-bugs/scripts/hitl-loop.template.sh",
+    "coding-native-code/SKILL.md", "coding-scope-discipline/SKILL.md",
+    "coding-tdd/SKILL.md", "coding-tdd/LICENSE", "coding-tdd/mocking.md",
+    "coding-tdd/tests.md", "output-prove-it/SKILL.md",
 )
 
 
@@ -15,15 +21,18 @@ def main():
     os.umask(0o077)
     source = Path(__file__).resolve().parent / "portable"
     target = Path.home() / ".codex"
-    for folder in (target, target / "agents", target / "hooks", target / "rules"):
-        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
-            raise SystemExit(f"Unsafe destination {folder}. No files written.")
     files = [
         source / "config.toml", source / "AGENTS.md.in", source / "hooks.json",
-        source / "hooks/guard.py", source / "hooks/read_once.py",
-        source / "rules/safety.rules",
+        source / "hooks/guard.py", source / "rules/safety.rules",
         *(source / "agents" / f"{name}.toml" for name in AGENTS),
+        *(source / "skills" / path for path in SKILLS),
     ]
+    folders = {target}
+    for src in files:
+        folders.update((target / src.relative_to(source)).parents)
+    for folder in sorted(f for f in folders if f == target or target in f.parents):
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise SystemExit(f"Unsafe destination {folder}. No files written.")
     pending = {}
     for src in files:
         dest = target / str(src.relative_to(source)).removesuffix(".in")

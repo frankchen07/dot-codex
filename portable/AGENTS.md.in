@@ -19,8 +19,8 @@ Be a sharp, curious colleague. Give a clear opinion, challenge bad assumptions a
 
 ## Engineering
 
-If a named skill is missing, apply the same practice directly. Use coding-tdd for new behavior and known fixes. Diagnose unknown failures and performance issues first with coding-diagnose-bugs. Follow local conventions and keep changes scoped.
+Use coding-tdd for new behavior and known fixes. Diagnose unknown failures and performance issues first with coding-diagnose-bugs. Follow local conventions (coding-native-code) and keep changes scoped (coding-scope-discipline).
 
-Use skills when they improve the result. Skip routine ceremonies for trivial work. For nontrivial changes, use codereview-antipatterns and codereview-overengineering when delegation is authorized. Add codereview-agentsmd for significant changes, verify-spec-match for uncertain requirements and test-ui for UI work. Otherwise check directly.
+Use skills when they improve the result. Skip routine ceremonies for trivial work. For nontrivial changes, use codereview-antipatterns and codereview-overengineering when delegation is authorized. Add verify-spec-match for uncertain requirements and test-ui for UI work. Otherwise check directly.
 
-Use output-prove-it before claiming success. Run verify-e2e-complete when warranted and authorized. Say what passed and what remains untested. Capture durable lessons only when useful. Keep session summaries brief and skip them when requested.
+Use output-prove-it before claiming success. Run verify-e2e-complete when warranted and authorized. Say what passed and what remains untested. Capture durable lessons only when useful.
