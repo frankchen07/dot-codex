@@ -17,16 +17,20 @@ SKILLS = (
 )
 
 
-def main():
-    os.umask(0o077)
-    source = Path(__file__).resolve().parent / "portable"
-    target = Path.home() / ".codex"
-    files = [
+def managed_files(source):
+    return [
         source / "config.toml", source / "AGENTS.md.in", source / "hooks.json",
         source / "hooks/guard.py", source / "rules/safety.rules",
         *(source / "agents" / f"{name}.toml" for name in AGENTS),
         *(source / "skills" / path for path in SKILLS),
     ]
+
+
+def main():
+    os.umask(0o077)
+    source = Path(__file__).resolve().parent / "portable"
+    target = Path.home() / ".codex"
+    files = managed_files(source)
     folders = {target}
     for src in files:
         folders.update((target / src.relative_to(source)).parents)

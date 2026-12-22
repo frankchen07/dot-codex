@@ -22,15 +22,30 @@ Sign in locally. Select an available model if the configured model is unavailabl
 
 ## Updates
 
+Close Codex. From a clean checkout with full Git history, run:
+
 ```sh
 git pull --ff-only
-python3 test_restore.py
-python3 restore.py
+python3 update.py
 ```
 
-Changes to live settings stay local. To publish a setting, edit the corresponding template, review the staged diff and check the Git author identity. Keep the explicit file list in `.gitignore` narrow. Never force-add private files. Avoid cleanup commands that delete ignored files in a live Codex home.
+Review the preview, especially hooks and retirements. To approve, run `python3 update.py --apply`. It recalculates the plan, so preview again if anything changed. Check `codex features list` and review any hook trust prompts when reopening Codex.
 
-After personalizing any file, merge updates manually. Use `git diff ORIG_HEAD HEAD -- portable/` just after pulling to see which settings changed. The installer stops at the first difference, including edits that Codex made itself.
+The updater targets `~/.codex` even from a separate clone. It installs missing managed files (including ones you deliberately removed), updates files matching a shipped first-parent version and retires only explicitly listed obsolete files with known contents. Existing `config.toml` stays local. Review template changes separately. The updater preserves a personalized assistant name in the standard consent sentence.
+
+Other edits block the whole update. Review the printed comparison commands privately. Move conflicting files to a private location outside the managed paths, preview again, then apply and merge any desired customizations back by hand. Those edits will trigger another conflict on the next update. Never run two updaters at once.
+
+### Recovery
+
+Before changing files, the updater prints a private directory under `~/.codex/backups/`. Its `manifest.json` lists paths relative to `~/.codex`. A failed write triggers automatic rollback. Individual file replacements are atomic, but a crash or power loss can interrupt the batch.
+
+If interrupted or rollback fails, keep Codex closed. Use the backup for that run. Check for newer local edits before restoring. Copy each `saved` file from `originals/` to its matching live path, restoring hook scripts before `hooks.json`. Move any newly installed files listed in `created` aside if present. Leave unrelated files alone. Run the preview again. If the manifest is incomplete, backup preparation did not finish. Inspect the live files before retrying.
+
+### Maintaining the snapshot
+
+Run `python3 test_restore.py` and `python3 test_update.py` from a full clone. The updater tests exercise historical releases in temporary homes. Keep the installer's explicit file list and the updater's retirement list in sync.
+
+Changes to live settings stay local. To publish a setting, edit the corresponding template, review the staged diff and check the Git author identity. Keep the explicit file list in `.gitignore` narrow. Never force-add private files. Avoid cleanup commands that delete ignored files in a live Codex home.
 
 ## What stays private
 

@@ -4,6 +4,8 @@
 !/README.md
 !/restore.py
 !/test_restore.py
+!/update.py
+!/test_update.py
 !/portable/
 !/portable/config.toml
 !/portable/AGENTS.md.in
